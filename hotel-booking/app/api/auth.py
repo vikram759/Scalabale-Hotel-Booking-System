@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.db.database import SessionLocal
 from app.models.user import User
-from app.utils.auth import hash_password, verify_password, create_access_token
+from app.utils.auth import get_current_user, hash_password, verify_password, create_access_token
 
 # 🔥 Google imports
 from google.oauth2 import id_token
@@ -123,3 +123,7 @@ def google_login(body: dict, db: Session = Depends(get_db)):
     except Exception as e:
         print("Google auth error:", e)
         raise HTTPException(401, "Invalid Google token")
+@router.get("/me")
+def get_me(user_id: int = Depends(get_current_user), db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    return {"email": user.email, "id": user.id}

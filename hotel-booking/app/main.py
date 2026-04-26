@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.api import booking, rooms, auth
+from app.api import booking, rooms, auth, hotels
 from app.db.database import Base, engine
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -17,3 +17,4 @@ app.add_middleware(
 app.include_router(booking.router)
 app.include_router(rooms.router)
 app.include_router(auth.router)
+app.include_router(hotels.router)
