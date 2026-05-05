@@ -23,7 +23,7 @@ r = redis.Redis(host="localhost", port=6379, decode_responses=True)
 @router.get("/hotels")
 def get_hotels(db: Session = Depends(get_db)):
     cached = r.get("hotels")
-
+                                #  here we are using cache i.e redis to store the hotels data for 5 minutes, so that if there are multiple requests for hotels within 5 minutes, we can serve them from cache instead of hitting the database every time. This can significantly improve performance and reduce load on the database.
     if cached:
         print("FROM CACHE ⚡")
         return json.loads(cached)
@@ -40,7 +40,7 @@ def get_hotels(db: Session = Depends(get_db)):
 
     r.setex("hotels", 300, json.dumps(result))  # 5 min cache
 
-    print("FROM DB 🐢")
+    print("FROM DB 🐢")  
     return result
 @router.get("/hotels/{hotel_id}")
 def get_hotel(hotel_id: int, db: Session = Depends(get_db)):
